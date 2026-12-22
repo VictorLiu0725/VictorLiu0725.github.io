@@ -1,0 +1,23 @@
+title: Victor Liu
+description: Notes on robotics, autonomous driving planning & control, C++17 numerical optimization, and ROS 2 debugging.
+url: "https://victorliu0725.github.io"
+baseurl: ""
+
+author:
+  name: Victor Liu
+  github: VictorLiu0725
+
+permalink: /:year/:month/:day/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  math_engine: null
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
