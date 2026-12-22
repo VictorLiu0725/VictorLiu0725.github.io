@@ -4,11 +4,14 @@ title: "Quick offline triage for ROS 2 bags before opening PlotJuggler"
 date: 2026-12-22
 tags: [ros2, robotics, mcap, debugging]
 description: "A small offline CLI and read-only MCP server for scanning ROS 2 .mcap and .db3 timing issues without installing ROS."
+image: /assets/images/pnc_diag_offline_triage.png
 ---
 
 Every time a robot acts up during a test run, I end up copying a few gigabytes of `.mcap` or `.db3` files back to my laptop. Before I even open PlotJuggler, I usually waste ten minutes answering basic sanity checks: which topics actually recorded, whether `/tf` or `/imu/data` stalled for half a second, and whether any timestamps jumped backwards or came out as zero.
 
 Doing that on a machine without the robot's exact ROS 2 distro or custom message packages is tedious, so I put together a small Apache-2.0 tool called [pnc-diag-mcp](https://github.com/VictorLiu0725/pnc-diag-mcp).
+
+![pnc-diag-mcp offline pre-triage pipeline and CLI inspect output](/assets/images/pnc_diag_offline_triage.png)
 
 The main trick for keeping `pnc-diag inspect` fast is avoiding full message deserialization during the timing pass. For `.mcap`, `.db3`/`.sqlite3`, and ROS 1 `.bag` files, the scanner reads record headers and timestamps directly in storage order to compute topic rates, P95 jitter, gaps, monotonic regressions, and zero timestamps. On a 60-second recording with 12,120 messages across 8 topics, that finishes in milliseconds.
 
