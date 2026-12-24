@@ -40,5 +40,9 @@
       <span><a href="https://github.com/VictorLiu0725" target="_blank" rel="noopener">GitHub</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></span>
     </div>
   </footer>
+  {% if site.goatcounter_code and site.goatcounter_code != "" %}
+  <script data-goatcounter="https://{{ site.goatcounter_code }}.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+  {% endif %}
 </body>
 </html>

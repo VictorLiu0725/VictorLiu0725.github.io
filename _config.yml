@@ -7,6 +7,9 @@ author:
   name: Victor Liu
   github: VictorLiu0725
 
+# GoatCounter analytics (https://victorliu0725.goatcounter.com)
+goatcounter_code: "victorliu0725"
+
 permalink: /:year/:month/:day/:title/
 
 markdown: kramdown
