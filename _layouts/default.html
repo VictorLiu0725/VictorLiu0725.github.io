@@ -43,6 +43,35 @@
   {% if site.goatcounter_code and site.goatcounter_code != "" %}
   <script data-goatcounter="https://{{ site.goatcounter_code }}.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
+  <script>
+  document.addEventListener('click', function(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || !window.goatcounter || typeof window.goatcounter.count !== 'function') return;
+    var href = a.getAttribute('href') || '';
+    if (!/^https?:\/\//i.test(href)) return;
+    var url;
+    try { url = new URL(href); } catch (err) { return; }
+    if (url.hostname === location.hostname) return;
+    var eventPath = null;
+    if (url.hostname === 'github.com') {
+      var segs = url.pathname.replace(/^\/+|\/+$/g, '').split('/');
+      eventPath = 'out/github/' + (segs[1] || segs[0] || 'profile');
+    } else if (url.hostname === 'youtu.be' || url.hostname.indexOf('youtube.com') !== -1) {
+      var vid = url.hostname === 'youtu.be' ? url.pathname.replace(/^\/+/, '') : (url.searchParams.get('v') || 'channel');
+      eventPath = 'out/youtube/' + vid;
+    } else if (url.hostname.indexOf('gumroad.com') !== -1) {
+      var gsegs = url.pathname.replace(/^\/+|\/+$/g, '').split('/');
+      eventPath = 'out/gumroad/' + (gsegs[gsegs.length - 1] || 'store');
+    }
+    if (eventPath) {
+      window.goatcounter.count({
+        path: eventPath,
+        title: 'Outbound from ' + location.pathname,
+        event: true
+      });
+    }
+  });
+  </script>
   {% endif %}
 </body>
 </html>
